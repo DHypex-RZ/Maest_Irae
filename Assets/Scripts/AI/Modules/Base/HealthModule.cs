@@ -37,7 +37,7 @@ namespace AI.Modules.Base
 			controller.EnableModules(false);
 			Score.UpdateScore(controller.score, false);
 			Score.UpdateRemaining();
-			Destroy(gameObject);
+			controller.animator.Play("Die");
 		}
 		
 		protected internal override void Upgrade(int times)

@@ -23,7 +23,7 @@ namespace AI.Modules.Base
 			_attacking = false;
 		}
 
-		internal void PunishPlayer() => controller.animator.Play("Attacking");
+		internal void PunishPlayer() => controller.animator.Play("Attack");
 
 		protected internal override void Upgrade(int times) => damage += 5 * times;
 	}

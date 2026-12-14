@@ -30,7 +30,15 @@ namespace AI.Modules.Base
 			if (FindForward(out RaycastHit2D other)) _target = other.point + new Vector2(stop, 0); 
 			else _target = Game.Player.transform.position + new Vector3(stop, 0);
 
-			transform.position = Vector2.MoveTowards(transform.position, _target, speed * Time.fixedDeltaTime);
+			Vector2 target = Vector2.MoveTowards(transform.position, _target, speed * Time.fixedDeltaTime);
+
+			transform.position = target;
+
+			AnimatorStateInfo currentState = controller.animator.GetCurrentAnimatorStateInfo(0);
+			if (!currentState.IsName("Idle") && !currentState.IsName("Walk")) return;
+
+			string state = Mathf.Approximately(_target.x, transform.position.x) ? "Idle" : "Walk";
+			if (!currentState.IsName(state)) controller.animator.Play(state);
 		}
 
 		bool FindForward(out RaycastHit2D hit)

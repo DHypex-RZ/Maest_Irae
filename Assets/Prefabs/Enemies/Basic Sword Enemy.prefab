@@ -5093,7 +5093,7 @@ GameObject:
   - component: {fileID: 477377330494874687}
   - component: {fileID: 3757486928446963092}
   m_Layer: 6
-  m_Name: Basic Enemy
+  m_Name: Basic Sword Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5165,9 +5165,9 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -9022826564029378827, guid: d5769ebde29faf74f89630be0b4ca634, type: 3}
+  m_Sprite: {fileID: -8100750215574584043, guid: 071cbc3886c44084990a9724a4a897d3, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.54, y: 2.56}
@@ -5213,13 +5213,13 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.54, y: 2.56}
+    oldSize: {x: 5.12, y: 5.12}
     newSize: {x: 1.54, y: 2.56}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 2.56}
+  m_Size: {x: 1, y: 3.8}
   m_EdgeRadius: 0
 --- !u!95 &6136933190959304836
 Animator:
@@ -5231,7 +5231,7 @@ Animator:
   m_GameObject: {fileID: 7268592339720513454}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 6c575964749b3b14dbccac95fa17a7ea, type: 2}
+  m_Controller: {fileID: 9100000, guid: 1ba2be834d410c74ebf1bbcf9f8ec2b7, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -5361,7 +5361,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.7254902, g: 0.1764706, b: 0.1764706, a: 1}
+  m_Color: {r: 0.8584906, g: 0.24701849, b: 0.29001263, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

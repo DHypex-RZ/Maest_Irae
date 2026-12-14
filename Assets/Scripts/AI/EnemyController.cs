@@ -29,6 +29,7 @@ namespace AI
 		
 		internal void EnableModules(bool enable = true) => movement.enabled = attack.enabled = health.enabled = enable;
 		void AttackPlayer() => Game.Player.health.ReceiveDamage(attack.damage);
+		void TimeToDie() => Destroy(gameObject);
 
 		public void Upgrade(int times)
 		{

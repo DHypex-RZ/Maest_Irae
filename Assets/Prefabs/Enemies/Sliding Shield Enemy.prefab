@@ -9,8 +9,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 292981408384831148, guid: 8cab81959868feb4f8ccb24fd16ab8ea, type: 3}
+      propertyPath: m_Color.b
+      value: 0.21462265
+      objectReference: {fileID: 0}
+    - target: {fileID: 292981408384831148, guid: 8cab81959868feb4f8ccb24fd16ab8ea, type: 3}
       propertyPath: m_Color.g
-      value: 0.47058824
+      value: 0.8584906
+      objectReference: {fileID: 0}
+    - target: {fileID: 292981408384831148, guid: 8cab81959868feb4f8ccb24fd16ab8ea, type: 3}
+      propertyPath: m_Color.r
+      value: 0.8584906
       objectReference: {fileID: 0}
     - target: {fileID: 477377330494874687, guid: 8cab81959868feb4f8ccb24fd16ab8ea, type: 3}
       propertyPath: damage
@@ -48,6 +56,10 @@ PrefabInstance:
       propertyPath: healthPoints
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6136933190959304836, guid: 8cab81959868feb4f8ccb24fd16ab8ea, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 666e690fb17503b4dbdca0977cae5f6f, type: 2}
     - target: {fileID: 6706578199362084766, guid: 8cab81959868feb4f8ccb24fd16ab8ea, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.7071068
@@ -62,8 +74,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7268592339720513454, guid: 8cab81959868feb4f8ccb24fd16ab8ea, type: 3}
       propertyPath: m_Name
-      value: Sliding Enemy
+      value: Sliding Shield Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 8287255070977482893, guid: 8cab81959868feb4f8ccb24fd16ab8ea, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 9043179073711698172, guid: c503347bb9546a844ba0c10a9b05f4ba, type: 3}
     - target: {fileID: 9051849562650695572, guid: 8cab81959868feb4f8ccb24fd16ab8ea, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
