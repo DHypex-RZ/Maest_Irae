@@ -1,4 +1,5 @@
 using System;
+using AI.Modules;
 using AI.Modules.Base;
 using Game = Player.PlayerController;
 using UnityEngine;
@@ -28,6 +29,17 @@ namespace AI
 		void Update() { if(!Game.Player.health.live) EnableModules(false); }
 		
 		internal void EnableModules(bool enable = true) => movement.enabled = attack.enabled = health.enabled = enable;
+
+		internal void EnableSpecialModules(bool enable = true)
+		{
+			if (!TryGetComponent(out AdvanceModuleController _)) return;
+			
+			foreach (AdvanceModuleController module in GetComponents<AdvanceModuleController>())
+			{
+				module.enabled = enable;
+			}
+		}
+		
 		void AttackPlayer() => Game.Player.health.ReceiveDamage(attack.damage);
 		void TimeToDie() => Destroy(gameObject);
 

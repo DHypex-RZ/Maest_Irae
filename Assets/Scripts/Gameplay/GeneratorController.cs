@@ -19,16 +19,16 @@ namespace Gameplay
 		[SerializeField, Min(0.1f)] float minInterval;
 		[SerializeField, Min(0.1f)] float maxInterval;
 		[SerializeField] List<GameObject> enemyTypes;
-
-		internal int remaining;
+		[SerializeField, Range(0f, 1f)] float extraUpgradeChance = 0.5f;
 		
+		internal int remaining;
 		int _enemyCount;
 		bool _checkConditions;
 		bool _waitingForSkillMenu;
 		int _roundsCompleted;
 		List<Enemy.Group> _enemyGroupTemplates;
 		List<GameObject> _availableEnemyTypes;
-		[SerializeField, Range(0f, 1f)] float extraUpgradeChance = 0.5f;
+		
 		
 		Vector2 GetSpawnPoint() => Random.Range(0, 2) == 0 ? leftSpawn.position : rightSpawn.position;
 

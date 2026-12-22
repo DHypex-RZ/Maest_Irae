@@ -26,7 +26,7 @@ namespace Gameplay
 
 		public void UpdateCount()
 		{
-			_remaining = Generator.remaining + 1;
+			_remaining = Generator.remaining;
 			count.text = _remaining.ToString();
 		}
 
