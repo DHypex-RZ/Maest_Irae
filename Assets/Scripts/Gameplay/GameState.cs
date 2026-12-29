@@ -1,0 +1,1 @@
+namespace Gameplay { public enum GameState 	{ Start, SetRound, Waiting, ClearRound, GameOver, Paused, Check } }

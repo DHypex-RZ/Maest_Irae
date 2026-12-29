@@ -1,0 +1,1 @@
+﻿namespace Interfaces { public interface IUpgradable { public void Upgrade(int boost = 1); } }

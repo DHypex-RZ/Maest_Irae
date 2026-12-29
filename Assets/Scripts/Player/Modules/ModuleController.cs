@@ -1,13 +1,11 @@
-using System;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace Player.Modules
 {
-	[Serializable, RequireComponent(typeof(PlayerController))]
-	public abstract class ModuleController: MonoBehaviour
+	public class ModuleController: MonoBehaviour
 	{
 		protected PlayerController controller;
-
+		
 		protected virtual void Awake() => controller = GetComponent<PlayerController>();
 	}
 }

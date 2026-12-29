@@ -1,50 +1,35 @@
-﻿using UnityEngine;
-using UnityEngine.UI;
-using static Gameplay.GeneratorController;
+﻿using IA;
+using UnityEngine;
 
 namespace Gameplay
 {
-	public class ScoreController: MonoBehaviour
+	[RequireComponent(typeof(EnemyController))]
+	public static class ScoreController
 	{
-		internal static ScoreController Score {get; private set;}
-		
-		[SerializeField] Text score;
-		[SerializeField] Text multiplier;
-		[SerializeField] Text count;
-		
-		int _score;
-		int _remaining;
-		float _multiplier;
-		int _bonus;
+		static int _Score;
+		internal static int TotalScore => _Score;
+		static float _Multiplier = 1;
 
-		void Awake() => Score = this;
-
-		void Start()
+		public static void ResetGame()
 		{
-			UpdateCount();
+			_Score = 0;
+			_Multiplier = 1;
+			GameObject.FindWithTag("GameController")?.GetComponent<CanvasController>()?.UpdateScore(_Score, _Multiplier);
 		}
 
-		public void UpdateCount()
+		public static void Score(int score)
 		{
-			_remaining = Generator.remaining + 1;
-			count.text = _remaining.ToString();
+			GameObject game = GameObject.FindWithTag("GameController");
+			if (!game || game.GetComponent<GameController>().state == GameState.GameOver) return;
+			_Multiplier += .25f;
+			_Score += Mathf.RoundToInt(score * _Multiplier);
+			game.GetComponent<CanvasController>()?.UpdateScore(_Score, _Multiplier);
 		}
 
-		internal void UpdateScore(int score = 0, bool reset = true)
+		public static void Reset() 
 		{
-			if (reset) _bonus = 0; 
-			else _bonus++; 
-			
-			_multiplier = 1 + _bonus * 0.25f;
-			multiplier.text = "x " + _multiplier;
-			_score += Mathf.RoundToInt(score * _multiplier);
-			this.score.text = _score.ToString();
-		}
-
-		internal void UpdateRemaining()
-		{
-			_remaining--;
-			count.text = _remaining.ToString();
+			_Multiplier = 1;
+			GameObject.FindWithTag("GameController").GetComponent<CanvasController>()?.UpdateMultiplier(_Multiplier);
 		}
 	}
 }

@@ -1,0 +1,1 @@
+﻿namespace IA { public enum EnemyState { Birth, Walk, Stop, Prepare, Attack, Action, Struck, Dead, Check } }

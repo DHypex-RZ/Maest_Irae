@@ -1,53 +1,50 @@
 ﻿using UnityEngine;
-using UnityEngine.UI;
-using static Gameplay.ScoreController;
-using static UI.MenuController;
+using Gameplay;
+using static Player.PlayerState;
 
 namespace Player.Modules
 {
-	[RequireComponent(typeof(BoxCollider2D))]
 	public class HealthModule: ModuleController
 	{
-		[SerializeField] int health;
-		[SerializeField] Image healthBar;
-		[SerializeField] ParticleSystem particles;
+		[SerializeField] internal int health;
 		
-		float _currentHealth;
-
-		internal bool live => _currentHealth > 0;
-
-		protected override void Awake()
+		internal int currentHealth;
+		
+		void Start()
 		{
-			base.Awake();
-			particles.Stop();
-			_currentHealth = health;
+			currentHealth = Mathf.Max(0, health);
+			RefreshHealth();
+		}
+
+		void RefreshHealth()
+		{
+			if (TryGetComponent(out CanvasModule canvas)) canvas.DisplayHealth(health, currentHealth);
 		}
 		
 		public void ReceiveDamage(int damage)
 		{
-			particles.Play();
-			controller.animator.Play("Hurt");
-			_currentHealth -= damage;
-			Score.UpdateScore();
-			UpdateHealthBar();
-			if (!live) Menu.RetryMenu();
+			if (currentHealth <= 0 || damage <= 0) return;
+
+			currentHealth = Mathf.Max(0, currentHealth - damage);
+			controller.state = currentHealth > 0 ? Struck : Dead;
+			RefreshHealth();
+			ScoreController.Reset();
 		}
 
-		
-
-		internal void ReceiveHeal(int  heal)
+		internal void ReceiveHeal(int heal)
 		{
-			_currentHealth = Mathf.Clamp(_currentHealth + heal, 0, health);
-			UpdateHealthBar();
+			if (currentHealth <= 0 || currentHealth >= health || heal <= 0) return;
+
+			currentHealth += Mathf.Min(heal, health - currentHealth);
+			RefreshHealth();
 		}
 
-		internal void UpgradeHealth()
+		public void Upgrade(int increment)
 		{
-			health += 50;
-			ReceiveHeal(50);
-			UpdateHealthBar();
+			if (currentHealth <= 0 || increment <= 0 || health > int.MaxValue - increment) return;
+
+			health += increment;
+			ReceiveHeal(increment);
 		}
-		
-		void UpdateHealthBar() => healthBar.fillAmount = live ? _currentHealth / health : 0;
 	}
 }
